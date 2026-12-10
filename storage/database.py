@@ -1,0 +1,34 @@
+"""SQLite connection and schema."""
+
+import sqlite3
+from pathlib import Path
+
+DEFAULT_PATH = Path(__file__).resolve().parent.parent / "data" / "campus.db"
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS students (
+    id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL,
+    program TEXT NOT NULL, semester INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS faculty (
+    id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL,
+    department TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS courses (
+    code TEXT PRIMARY KEY, title TEXT NOT NULL, credit_hours INTEGER NOT NULL,
+    capacity INTEGER NOT NULL, room_type TEXT NOT NULL,
+    faculty_id TEXT REFERENCES faculty(id) ON DELETE SET NULL
+);
+CREATE TABLE IF NOT EXISTS rooms (
+    id TEXT PRIMARY KEY, capacity INTEGER NOT NULL, room_type TEXT NOT NULL
+);
+"""
+
+
+def connect(path=DEFAULT_PATH):
+    """Open the database and create missing tables. Use ':memory:' in tests."""
+    connection = sqlite3.connect(path)
+    connection.row_factory = sqlite3.Row
+    connection.execute("PRAGMA foreign_keys = ON")
+    connection.executescript(SCHEMA)
+    return connection

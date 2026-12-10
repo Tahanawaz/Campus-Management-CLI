@@ -32,11 +32,16 @@ python main.py
 ```
 Requires Python 3.10+. No external packages needed.
 
+## Test
+```
+python -m unittest
+```
+
 ## Progress
 | Day | Step | Status |
 |---|---|---|
 | 1 | Setup & requirements | Done |
-| 2 | Core models & storage | Pending |
+| 2 | Core models & storage | Done |
 | 3 | Student & Faculty management | Pending |
 | 4 | Course & enrollment | Pending |
 | 5 | Timetable conflict detection | Pending |

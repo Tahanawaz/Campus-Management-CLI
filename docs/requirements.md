@@ -6,7 +6,7 @@ CLI-only Core Python application. Storage: SQLite (`data/campus.db`). No GUI.
 ## 2. Data Rules
 - **Student ID:** `S` + 3 digits (e.g. `S001`). Fields: id, name, program, semester (1-8), email.
 - **Faculty ID:** `F` + 3 digits. Fields: id, name, department, email.
-- **Course code:** e.g. `CS101`. Fields: code, title, credit hours (1-4), capacity, faculty_id.
+- **Course code:** e.g. `CS101`. Fields: code, title, credit hours (1-4), capacity, room type (`classroom` | `lab`), faculty_id (optional).
 - **Room ID:** e.g. `R101`. Fields: id, type (`classroom` | `lab`), capacity.
 - IDs must be unique; duplicates are rejected.
 
