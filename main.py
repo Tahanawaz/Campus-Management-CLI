@@ -1,6 +1,6 @@
 """Smart Campus Resource & Academic Management System - CLI entry point."""
 
-from cli import student_menu
+from cli import course_menu, faculty_menu, student_menu
 from storage.database import connect
 from utils.exceptions import CampusError
 
@@ -12,8 +12,8 @@ def coming_soon(name):
 def build_menu(connection):
     return {
         "1": ("Student Management", student_menu.build(connection).run),
-        "2": ("Faculty Management", coming_soon("Faculty Management")),
-        "3": ("Course & Enrollment", coming_soon("Course & Enrollment")),
+        "2": ("Faculty Management", faculty_menu.build(connection).run),
+        "3": ("Course & Enrollment", course_menu.build(connection)),
         "4": ("Attendance & Grades", coming_soon("Attendance & Grades")),
         "5": ("Timetable & Room Allocation", coming_soon("Timetable & Room Allocation")),
         "6": ("Resource Booking", coming_soon("Resource Booking")),

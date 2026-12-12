@@ -1,8 +1,9 @@
 import unittest
 
+from services.faculty_service import FacultyService
 from services.student_service import StudentService
 from storage.database import connect
-from storage.repository import student_repository
+from storage.repository import faculty_repository, student_repository
 from utils.exceptions import DuplicateRecordError, NotFoundError, ValidationError
 
 
@@ -40,6 +41,31 @@ class StudentServiceTests(unittest.TestCase):
         self.service.remove("S001")
         with self.assertRaises(NotFoundError):
             self.service.get("S001")
+
+
+class FacultyServiceTests(unittest.TestCase):
+    def setUp(self):
+        db = connect(":memory:")
+        self.addCleanup(db.close)
+        self.service = FacultyService(faculty_repository(db))
+        self.service.add(id="F001", name="Sara", email="s@uni.edu", department="Computer Science")
+        self.service.add(id="F002", name="Omar", email="o@uni.edu", department="Mathematics")
+
+    def test_search_and_sort(self):
+        self.assertEqual([f.id for f in self.service.search("computer")], ["F001"])
+        self.assertEqual([f.name for f in self.service.list("department")], ["Sara", "Omar"])
+
+    def test_update_and_remove(self):
+        self.assertEqual(self.service.update("F002", department="Physics").department, "Physics")
+        self.service.remove("F002")
+        with self.assertRaises(NotFoundError):
+            self.service.get("F002")
+
+    def test_duplicate_and_invalid_id(self):
+        with self.assertRaises(DuplicateRecordError):
+            self.service.add(id="F001", name="X", email="x@uni.edu", department="D")
+        with self.assertRaises(ValidationError):
+            self.service.add(id="S001", name="X", email="x@uni.edu", department="D")
 
 
 if __name__ == "__main__":

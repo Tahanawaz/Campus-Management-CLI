@@ -4,15 +4,18 @@ from cli.helpers import ask, confirm, print_table, run_menu
 
 
 class RecordMenu:
-    """`fields` is a list of (attribute, label, check) for everything except the ID."""
+    """`fields` is a list of (attribute, label, check) for everything except the key."""
 
-    def __init__(self, title, service, id_label, id_check, fields, columns):
+    def __init__(self, title, service, id_label, id_check, fields, columns,
+                 key_field="id", name_field="name"):
         self.title = title
         self.service = service
         self.id_label = id_label
         self.id_check = id_check
         self.fields = fields
         self.columns = columns
+        self.key_field = key_field
+        self.name_field = name_field
 
     def run(self):
         singular = self.title.lower()
@@ -25,11 +28,11 @@ class RecordMenu:
         ])
 
     def add(self):
-        data = {"id": ask(self.id_label, self.id_check)}
+        data = {self.key_field: ask(self.id_label, self.id_check)}
         for attr, label, check in self.fields:
             data[attr] = ask(label, check)
         item = self.service.add(**data)
-        print(f"Added {item.id}.")
+        print(f"Added {getattr(item, self.key_field)}.")
 
     def update(self):
         key = ask(self.id_label, self.id_check)
@@ -39,12 +42,12 @@ class RecordMenu:
         for attr, label, check in self.fields:
             changes[attr] = ask(f"{label} [{getattr(current, attr)}]", check, blank_ok=True)
         self.service.update(key, **changes)
-        print(f"Updated {current.id}.")
+        print(f"Updated {getattr(current, self.key_field)}.")
 
     def remove(self):
         key = ask(self.id_label, self.id_check)
         item = self.service.get(key)
-        if confirm(f"Remove {item.id} ({item.name})?"):
+        if confirm(f"Remove {getattr(item, self.key_field)} ({getattr(item, self.name_field)})?"):
             self.service.remove(key)
             print("Removed.")
         else:

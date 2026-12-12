@@ -22,6 +22,11 @@ CREATE TABLE IF NOT EXISTS courses (
 CREATE TABLE IF NOT EXISTS rooms (
     id TEXT PRIMARY KEY, capacity INTEGER NOT NULL, room_type TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS enrollments (
+    student_id TEXT NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+    course_code TEXT NOT NULL REFERENCES courses(code) ON DELETE CASCADE,
+    PRIMARY KEY (student_id, course_code)
+);
 """
 
 
