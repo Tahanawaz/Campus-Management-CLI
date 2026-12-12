@@ -42,7 +42,7 @@ python -m unittest
 |---|---|---|
 | 1 | Setup & requirements | Done |
 | 2 | Core models & storage | Done |
-| 3 | Student & Faculty management | Pending |
+| 3 | Student management | Done |
 | 4 | Course & enrollment | Pending |
 | 5 | Timetable conflict detection | Pending |
 | 6 | Automatic room allocation | Pending |
