@@ -3,7 +3,7 @@ import unittest
 from services.course_service import CourseService
 from services.enrollment_service import EnrollmentService
 from storage.database import connect
-from storage.repository import course_repository, student_repository
+from storage.repository import course_repository, faculty_repository, student_repository
 from models.person import Student
 from utils.exceptions import CapacityError, DuplicateRecordError, NotFoundError
 
@@ -16,7 +16,7 @@ class EnrollmentTests(unittest.TestCase):
         for number in (1, 2, 3):
             self.students.add(Student(f"S00{number}", "Ali", "a@uni.edu", "BSSE", 3))
         self.enrollments = EnrollmentService(db)
-        self.courses = CourseService(course_repository(db), self.enrollments)
+        self.courses = CourseService(course_repository(db), self.enrollments, faculty_repository(db))
         self.courses.add(code="CS101", title="Programming", credit_hours=3, capacity=2)
 
     def test_enroll_and_list(self):

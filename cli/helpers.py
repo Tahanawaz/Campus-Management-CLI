@@ -24,7 +24,8 @@ def print_table(items, columns):
     if not items:
         print("  No records found.")
         return
-    rows = [[str(getattr(item, attr)) for attr, _ in columns] for item in items]
+    rows = [["-" if getattr(item, attr) is None else str(getattr(item, attr))
+             for attr, _ in columns] for item in items]
     widths = [max(len(header), *(len(row[i]) for row in rows)) for i, (_, header) in enumerate(columns)]
     line = "  ".join(header.ljust(width) for (_, header), width in zip(columns, widths))
     print("\n" + line)
