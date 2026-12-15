@@ -27,6 +27,12 @@ CREATE TABLE IF NOT EXISTS enrollments (
     course_code TEXT NOT NULL REFERENCES courses(code) ON DELETE CASCADE,
     PRIMARY KEY (student_id, course_code)
 );
+CREATE TABLE IF NOT EXISTS timetable (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    course_code TEXT NOT NULL REFERENCES courses(code) ON DELETE CASCADE,
+    room_id TEXT NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+    day TEXT NOT NULL, start_time TEXT NOT NULL, end_time TEXT NOT NULL
+);
 """
 
 

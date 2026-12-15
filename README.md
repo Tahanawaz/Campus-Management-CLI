@@ -44,7 +44,7 @@ python -m unittest
 | 2 | Core models & storage | Done |
 | 3 | Student & Faculty management | Done |
 | 4 | Course & enrollment | Done |
-| 5 | Timetable conflict detection | Pending |
+| 5 | Timetable conflict detection | Done |
 | 6 | Automatic room allocation | Pending |
 | 7 | Resource booking | Pending |
 | 8 | Attendance & grades | Pending |

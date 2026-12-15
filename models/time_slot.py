@@ -8,7 +8,7 @@ from utils.exceptions import ValidationError
 DAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 
 
-def _parse_time(value):
+def parse_time(value):
     try:
         return datetime.strptime(str(value).strip(), "%H:%M").strftime("%H:%M")
     except ValueError:
@@ -25,7 +25,7 @@ class TimeSlot:
         day = str(self.day).strip().capitalize()
         if day not in DAYS:
             raise ValidationError(f"Day must be one of: {', '.join(DAYS)}.")
-        start, end = _parse_time(self.start), _parse_time(self.end)
+        start, end = parse_time(self.start), parse_time(self.end)
         if start >= end:
             raise ValidationError("Start time must be before end time.")
         for field, value in (("day", day), ("start", start), ("end", end)):
