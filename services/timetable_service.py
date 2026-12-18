@@ -57,6 +57,17 @@ class TimetableService:
         key = self._rooms.get(room_id).id
         return [e for e in self.list_all() if e.room_id == key]
 
+    def free_rooms(self, slot, room_type=None, min_capacity=1):
+        """Rooms with no class overlapping `slot`, smallest first."""
+        busy = {entry.room_id for entry in self.list_all() if entry.slot.overlaps(slot)}
+        rooms = [
+            room for room in self._rooms.list_all()
+            if room.id not in busy
+            and (room_type is None or room.room_type == room_type)
+            and room.capacity >= min_capacity
+        ]
+        return sorted(rooms, key=lambda room: (room.capacity, room.id))
+
     @staticmethod
     def _check_fit(course, room):
         if room.room_type != course.room_type:
