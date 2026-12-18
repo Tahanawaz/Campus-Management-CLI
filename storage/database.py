@@ -33,6 +33,12 @@ CREATE TABLE IF NOT EXISTS timetable (
     room_id TEXT NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
     day TEXT NOT NULL, start_time TEXT NOT NULL, end_time TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS bookings (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    room_id TEXT NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+    day TEXT NOT NULL, start_time TEXT NOT NULL, end_time TEXT NOT NULL,
+    booked_by TEXT NOT NULL, purpose TEXT NOT NULL, attendees INTEGER NOT NULL
+);
 """
 
 

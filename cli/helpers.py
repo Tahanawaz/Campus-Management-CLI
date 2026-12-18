@@ -1,5 +1,7 @@
 """Console input/output helpers shared by all menus."""
 
+from models.time_slot import DAYS, parse_time
+from utils import validators as v
 from utils.exceptions import CampusError
 
 
@@ -52,3 +54,16 @@ def run_menu(title, actions):
             actions[int(choice) - 1][1]()
         except CampusError as err:
             print(f"Error: {err}")
+
+
+def check_room_id(value):
+    return v.require_match(value, r"[A-Z]\d{3}", "Room ID", "R101")
+
+
+def ask_slot():
+    """Ask for a day and start/end time; returns (day, start, end)."""
+    day = ask(f"Day ({'/'.join(DAYS)})",
+              lambda s: v.require_choice(s, tuple(d.lower() for d in DAYS), "Day"))
+    start = ask("Start time (HH:MM)", parse_time)
+    end = ask("End time (HH:MM)", parse_time)
+    return day, start, end

@@ -46,7 +46,7 @@ python -m unittest
 | 4 | Course & enrollment | Done |
 | 5 | Timetable conflict detection | Done |
 | 6 | Automatic room allocation | Done |
-| 7 | Resource booking | Pending |
+| 7 | Resource booking | Done |
 | 8 | Attendance & grades | Pending |
 | 9 | Reports & final menu | Pending |
 | 10 | Testing, docs, release | Pending |

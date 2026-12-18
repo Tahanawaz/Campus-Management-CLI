@@ -2,6 +2,7 @@
 
 from models.scheduled_class import ScheduledClass
 from models.time_slot import DAYS, TimeSlot
+from services.availability import occupancy
 from storage.repository import course_repository, faculty_repository, room_repository
 from utils import validators as v
 from utils.exceptions import CapacityError, ConflictError, NotFoundError, ValidationError
@@ -59,7 +60,7 @@ class TimetableService:
 
     def free_rooms(self, slot, room_type=None, min_capacity=1):
         """Rooms with no class overlapping `slot`, smallest first."""
-        busy = {entry.room_id for entry in self.list_all() if entry.slot.overlaps(slot)}
+        busy = {item.room_id for item in occupancy(self._db) if item.slot.overlaps(slot)}
         rooms = [
             room for room in self._rooms.list_all()
             if room.id not in busy
@@ -82,14 +83,14 @@ class TimetableService:
     def _check_conflicts(self, course, room, slot):
         if not course.faculty_id:
             raise ValidationError(f"Assign a faculty member to {course.code} first.")
-        for other in self.list_all():
-            if not other.slot.overlaps(slot):
-                continue
-            if other.room_id == room.id:
+        for busy in occupancy(self._db):
+            if busy.room_id == room.id and busy.slot.overlaps(slot):
                 raise ConflictError(
-                    f"Room {room.id} is already used by {other.course_code} at {other.day} {other.time}."
+                    f"Room {room.id} is already used by {busy.label} at {busy.slot}."
                 )
-            if other.faculty_id == course.faculty_id:
+        for other in self.list_all():
+            if other.slot.overlaps(slot) and other.faculty_id == course.faculty_id:
                 raise ConflictError(
-                    f"Teacher {course.faculty_id} already teaches {other.course_code} at {other.day} {other.time}."
+                    f"Teacher {course.faculty_id} already teaches {other.course_code} "
+                    f"at {other.day} {other.time}."
                 )
