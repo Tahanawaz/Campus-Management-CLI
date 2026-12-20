@@ -31,6 +31,13 @@ class TimeSlot:
         for field, value in (("day", day), ("start", start), ("end", end)):
             object.__setattr__(self, field, value)
 
+    @property
+    def minutes(self):
+        """Length of the slot in minutes."""
+        start_h, start_m = map(int, self.start.split(":"))
+        end_h, end_m = map(int, self.end.split(":"))
+        return (end_h * 60 + end_m) - (start_h * 60 + start_m)
+
     def overlaps(self, other):
         """True if both slots share any time. Back-to-back slots do not overlap."""
         return self.day == other.day and self.start < other.end and other.start < self.end

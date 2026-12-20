@@ -3,6 +3,7 @@
 from models.time_slot import DAYS, parse_time
 from utils import validators as v
 from utils.exceptions import CampusError
+from utils.table import format_table
 
 
 def ask(label, check=None, blank_ok=False):
@@ -26,15 +27,10 @@ def print_table(items, columns):
     if not items:
         print("  No records found.")
         return
-    rows = [["-" if getattr(item, attr) is None else str(getattr(item, attr))
-             for attr, _ in columns] for item in items]
-    widths = [max(len(header), *(len(row[i]) for row in rows)) for i, (_, header) in enumerate(columns)]
-    line = "  ".join(header.ljust(width) for (_, header), width in zip(columns, widths))
-    print("\n" + line)
-    print("-" * len(line))
-    for row in rows:
-        print("  ".join(cell.ljust(width) for cell, width in zip(row, widths)))
-    print(f"\n{len(rows)} record(s).")
+    print()
+    for line in format_table(items, columns):
+        print(line)
+    print(f"\n{len(items)} record(s).")
 
 
 def run_menu(title, actions):

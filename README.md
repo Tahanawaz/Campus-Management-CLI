@@ -48,5 +48,5 @@ python -m unittest
 | 6 | Automatic room allocation | Done |
 | 7 | Resource booking | Done |
 | 8 | Attendance & grades | Done |
-| 9 | Reports & final menu | Pending |
+| 9 | Reports & final menu | In progress (reports done) |
 | 10 | Testing, docs, release | Pending |

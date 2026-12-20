@@ -1,6 +1,7 @@
 """Smart Campus Resource & Academic Management System - CLI entry point."""
 
-from cli import attendance_menu, booking_menu, course_menu, faculty_menu, student_menu, timetable_menu
+from cli import (attendance_menu, booking_menu, course_menu, faculty_menu, report_menu,
+                 student_menu, timetable_menu)
 from storage.database import connect
 from utils.exceptions import CampusError
 
@@ -17,7 +18,7 @@ def build_menu(connection):
         "4": ("Attendance & Grades", attendance_menu.build(connection)),
         "5": ("Timetable & Room Allocation", timetable_menu.build(connection)),
         "6": ("Resource Booking", booking_menu.build(connection)),
-        "7": ("Reports", coming_soon("Reports")),
+        "7": ("Reports", report_menu.build(connection)),
     }
 
 
