@@ -56,6 +56,8 @@ CREATE TABLE IF NOT EXISTS marks (
 
 def connect(path=DEFAULT_PATH):
     """Open the database and create missing tables. Use ':memory:' in tests."""
+    if str(path) != ":memory:":
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
     connection = sqlite3.connect(path)
     connection.row_factory = sqlite3.Row
     connection.execute("PRAGMA foreign_keys = ON")

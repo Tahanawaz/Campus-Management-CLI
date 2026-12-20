@@ -43,7 +43,7 @@ def run_menu(title, actions):
         choice = input("Select an option: ").strip()
         if choice == "0":
             return
-        if not choice.isdigit() or not 1 <= int(choice) <= len(actions):
+        if not choice.isdecimal() or not 1 <= int(choice) <= len(actions):
             print("Invalid choice, please try again.")
             continue
         try:

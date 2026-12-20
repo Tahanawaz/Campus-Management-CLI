@@ -6,10 +6,6 @@ from storage.database import connect
 from utils.exceptions import CampusError
 
 
-def coming_soon(name):
-    return lambda: print(f"\n[{name}] - coming soon")
-
-
 def build_menu(connection):
     return {
         "1": ("Student Management", student_menu.build(connection).run),
@@ -31,6 +27,16 @@ def print_menu(menu):
     print("  0. Exit")
 
 
+def run_option(action):
+    """Run one menu action. Errors are reported and the user returns to the main menu."""
+    try:
+        action()
+    except CampusError as err:
+        print(f"Error: {err}")
+    except Exception as err:  # last line of defence: never crash on a menu action
+        print(f"Unexpected error ({type(err).__name__}): {err}. Returning to the main menu.")
+
+
 def main():
     connection = connect()
     menu = build_menu(connection)
@@ -43,10 +49,7 @@ def main():
             if choice not in menu:
                 print("Invalid choice, please try again.")
                 continue
-            try:
-                menu[choice][1]()
-            except CampusError as err:
-                print(f"Error: {err}")
+            run_option(menu[choice][1])
     except (EOFError, KeyboardInterrupt):
         print()
     finally:
