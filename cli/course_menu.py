@@ -1,6 +1,6 @@
 """Course & Enrollment menu."""
 
-from cli.helpers import ask, print_table, run_menu
+from cli.helpers import ask, ask_course_code, ask_student_id, print_table, run_menu
 from cli.record_menu import RecordMenu
 from models.course import ROOM_TYPES
 from services.course_service import CourseService
@@ -11,16 +11,6 @@ from utils import validators as v
 COURSE_COLUMNS = [("code", "Code"), ("title", "Title"), ("credit_hours", "Cr"),
                   ("capacity", "Seats"), ("room_type", "Room"), ("faculty_id", "Faculty")]
 STUDENT_COLUMNS = [("id", "ID"), ("name", "Name"), ("program", "Program"), ("semester", "Sem")]
-
-
-def _ask_student():
-    return ask("Student ID (e.g. S001)",
-               lambda s: v.require_match(s, r"S\d{3}", "Student ID", "S001"))
-
-
-def _ask_course():
-    return ask("Course code (e.g. CS101)",
-               lambda s: v.require_match(s, r"[A-Z]{2,4}\d{3}", "Course code", "CS101"))
 
 
 def _ask_faculty():
@@ -52,28 +42,28 @@ def build(connection):
     )
 
     def enroll():
-        student_id, code = _ask_student(), _ask_course()
+        student_id, code = ask_student_id(), ask_course_code()
         enrollments.enroll(student_id, code)
         print(f"Enrolled {student_id} in {code}.")
 
     def drop():
-        student_id, code = _ask_student(), _ask_course()
+        student_id, code = ask_student_id(), ask_course_code()
         enrollments.drop(student_id, code)
         print(f"Dropped {student_id} from {code}.")
 
     def students_in_course():
-        print_table(enrollments.students_in(_ask_course()), STUDENT_COLUMNS)
+        print_table(enrollments.students_in(ask_course_code()), STUDENT_COLUMNS)
 
     def courses_of_student():
-        print_table(enrollments.courses_of(_ask_student()), COURSE_COLUMNS)
+        print_table(enrollments.courses_of(ask_student_id()), COURSE_COLUMNS)
 
     def assign():
-        code, faculty_id = _ask_course(), _ask_faculty()
+        code, faculty_id = ask_course_code(), _ask_faculty()
         course_service.assign_faculty(code, faculty_id)
         print(f"Assigned {faculty_id} to {code}.")
 
     def unassign():
-        code = _ask_course()
+        code = ask_course_code()
         course_service.unassign_faculty(code)
         print(f"Removed faculty from {code}.")
 

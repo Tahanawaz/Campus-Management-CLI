@@ -1,6 +1,7 @@
 """Input validation helpers. Each returns the cleaned value or raises ValidationError."""
 
 import re
+from datetime import date, datetime
 
 from utils.exceptions import ValidationError
 
@@ -27,6 +28,27 @@ def require_int(value, field, minimum, maximum):
     if not minimum <= number <= maximum:
         raise ValidationError(f"{field} must be between {minimum} and {maximum}.")
     return number
+
+
+def require_number(value, field, minimum, maximum):
+    try:
+        number = float(str(value).strip())
+    except ValueError:
+        raise ValidationError(f"{field} must be a number.") from None
+    if not minimum <= number <= maximum:
+        raise ValidationError(f"{field} must be between {minimum} and {maximum}.")
+    return number
+
+
+def require_date(value, field="Date"):
+    """Parse YYYY-MM-DD; future dates are not allowed."""
+    try:
+        parsed = datetime.strptime(str(value).strip(), "%Y-%m-%d").date()
+    except ValueError:
+        raise ValidationError(f"{field} must look like 2026-01-31.") from None
+    if parsed > date.today():
+        raise ValidationError(f"{field} cannot be in the future.")
+    return parsed.isoformat()
 
 
 def require_email(value):

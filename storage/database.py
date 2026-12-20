@@ -39,6 +39,18 @@ CREATE TABLE IF NOT EXISTS bookings (
     day TEXT NOT NULL, start_time TEXT NOT NULL, end_time TEXT NOT NULL,
     booked_by TEXT NOT NULL, purpose TEXT NOT NULL, attendees INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS attendance (
+    course_code TEXT NOT NULL REFERENCES courses(code) ON DELETE CASCADE,
+    student_id TEXT NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+    class_date TEXT NOT NULL, present INTEGER NOT NULL,
+    PRIMARY KEY (course_code, student_id, class_date)
+);
+CREATE TABLE IF NOT EXISTS marks (
+    course_code TEXT NOT NULL REFERENCES courses(code) ON DELETE CASCADE,
+    student_id TEXT NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+    marks REAL NOT NULL,
+    PRIMARY KEY (course_code, student_id)
+);
 """
 
 

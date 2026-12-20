@@ -56,6 +56,16 @@ def run_menu(title, actions):
             print(f"Error: {err}")
 
 
+def ask_student_id():
+    return ask("Student ID (e.g. S001)",
+               lambda s: v.require_match(s, r"S\d{3}", "Student ID", "S001"))
+
+
+def ask_course_code():
+    return ask("Course code (e.g. CS101)",
+               lambda s: v.require_match(s, r"[A-Z]{2,4}\d{3}", "Course code", "CS101"))
+
+
 def check_room_id(value):
     return v.require_match(value, r"[A-Z]\d{3}", "Room ID", "R101")
 
