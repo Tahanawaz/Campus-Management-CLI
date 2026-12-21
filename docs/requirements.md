@@ -53,13 +53,17 @@ Percentage = present / classes recorded for that student x 100. Below 75% is fla
 | below 50 | F |
 
 **Reports:** printed to the console and optionally saved as CSV or text in `reports/`.
-| Report | Sort options |
+| Report | Order |
 |---|---|
-| Student (courses, attendance, marks, grades) | course, marks, attendance |
-| Attendance (one course) | id, name, percentage |
-| Result (one course; ranks, average, highest, lowest) | rank, id, name |
-| Enrollment (all courses; seats taken and left) | code, enrolled, seats_left |
-| Resource (all rooms; classes, bookings, busy hours) | room, hours, capacity |
+| Student (courses, attendance, marks, grades) | by course code |
+| Attendance (one course) | by student ID |
+| Result (one course; ranks, average, highest, lowest) | by rank (highest marks first) |
+| Enrollment (all courses; seats taken and left) | by course code |
+| Resource (all rooms; classes, bookings, busy hours) | by room ID |
+
+Lists (students, faculty, courses, rooms) are shown in ID or code order. The user is never asked how to
+sort: every screen uses one fixed, sensible order. The services still accept other sort keys
+(`sort_by`) and these are covered by tests.
 
 ## 5. Non-functional
 - Input validation on every prompt; invalid input is explained and asked again, never a crash.

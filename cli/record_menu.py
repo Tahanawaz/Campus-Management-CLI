@@ -59,6 +59,4 @@ class RecordMenu:
         print_table(self.service.search(query), self.columns)
 
     def show_all(self):
-        options = ", ".join(self.service.sort_keys)
-        sort_by = input(f"Sort by ({options}) [{self.service.sort_keys[0]}]: ").strip().lower() or None
-        print_table(self.service.list(sort_by), self.columns)
+        print_table(self.service.list(), self.columns)  # default order: by ID / code

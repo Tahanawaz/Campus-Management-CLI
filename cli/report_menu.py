@@ -2,13 +2,8 @@
 
 from cli import style
 from cli.helpers import ask_course_code, ask_student_id, print_table, run_menu
-from services import report_service as rs
 from services.report_service import ReportService
 from utils.export import FORMATS, export_report
-
-
-def _ask_sort(options):
-    return input(f"Sort by ({', '.join(options)}) [{options[0]}]: ").strip().lower() or None
 
 
 def _show(report):
@@ -30,22 +25,22 @@ def build(connection):
 
     def student():
         key = ask_student_id()
-        _show(reports.student_report(key, _ask_sort(rs.STUDENT_SORTS)))
+        _show(reports.student_report(key))
 
     def attendance():
         code = ask_course_code()
-        _show(reports.attendance_report(code, _ask_sort(rs.ATTENDANCE_SORTS)))
+        _show(reports.attendance_report(code))
 
     def results():
         code = ask_course_code()
-        _show(reports.result_report(code, _ask_sort(rs.RESULT_SORTS)))
+        _show(reports.result_report(code))
 
     return lambda: run_menu("Reports", [
         ("Student report", student),
         ("Attendance report (a course)", attendance),
         ("Result report (a course)", results),
         ("Enrollment report (all courses)",
-         lambda: _show(reports.enrollment_report(_ask_sort(rs.ENROLLMENT_SORTS)))),
+         lambda: _show(reports.enrollment_report())),
         ("Resource report (all rooms)",
-         lambda: _show(reports.resource_report(_ask_sort(rs.RESOURCE_SORTS)))),
+         lambda: _show(reports.resource_report())),
     ])

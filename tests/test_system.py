@@ -40,7 +40,7 @@ class SystemTests(unittest.TestCase):
             "2", "CS101", "R101", "mon", "10:00", "11:30", "0",
             "6", "1", "R101", "mon", "11:00", "12:00", "Club", "Meeting", "10", "0",
             "4", "1", "CS101", "2026-01-05", "", "5", "S001", "CS101", "88", "0",
-            "7", "3", "CS101", "", "", "0",
+            "7", "3", "CS101", "", "0",
             "0",
         ])
         for expected in ("Added F001", "Added S001", "Added CS101", "Enrolled S001 in CS101",

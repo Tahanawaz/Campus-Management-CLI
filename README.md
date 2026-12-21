@@ -10,14 +10,14 @@ students, faculty, courses, enrollment, attendance, marks, timetable, rooms, boo
 ## Features
 | Module | What it does |
 |---|---|
-| Student Management | Add, update, remove, search, sort and display students |
+| Student Management | Add, update, remove, search and display students (listed in ID order) |
 | Faculty Management | Same for faculty members |
 | Course & Enrollment | Manage courses; enroll and drop students; duplicate and capacity checks; assign a teacher to a course |
 | Attendance & Grades | Mark attendance per class, attendance %, short-attendance list, marks and letter grades |
 | Timetable & Rooms | Manage rooms; schedule classes with teacher and room conflict detection |
 | Automatic Room Allocation | Picks the smallest free room of the right type that fits the course |
 | Resource Booking | Reserve classrooms or labs for a time slot; overlapping bookings are rejected |
-| Reports | Student, attendance, result, enrollment and resource reports, with sorting and CSV/text export |
+| Reports | Student, attendance, result, enrollment and resource reports, shown in a sensible fixed order, with CSV/text export |
 
 ## Getting Started
 Requires **Python 3.10 or newer**. There is nothing to install.

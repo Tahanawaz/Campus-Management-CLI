@@ -100,7 +100,7 @@ Shared code written here and reused by every later module: `services/base.py` (s
 | Zohaib: Reports | Taha: Final menu integration |
 |---|---|
 | `services/report_service.py`, `models/reports.py`, `cli/report_menu.py` | `main.py`: removed the "coming soon" stub, added a safety net for unexpected errors |
-| Student, attendance, result, enrollment and resource reports, each with sorting | Fixed a crash on unusual digit input (for example `²`) |
+| Student, attendance, result, enrollment and resource reports, each in a fixed default order | Fixed a crash on unusual digit input (for example `²`) |
 | `utils/export.py`, `utils/table.py`: save as CSV or text | `tests/test_system.py`: end-to-end tests driving all menus with scripted input |
 | `tests/test_reports.py` | |
 
