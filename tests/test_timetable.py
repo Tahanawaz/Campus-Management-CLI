@@ -44,6 +44,11 @@ class TimetableTests(TimetableFixture):
         self.assertEqual((first.day, first.time), ("Mon", "10:00-11:30"))
         self.assertEqual([e.course_code for e in self.timetable.list_all()], ["CS101", "CS102"])
 
+    def test_timetable_shows_teacher_name_and_keeps_id(self):
+        entry = self.timetable.add("CS101", "R101", "Mon", "10:00", "11:30")
+        self.assertEqual((entry.teacher_name, entry.faculty_id), ("Sara", "F001"))
+        self.assertEqual(self.timetable.for_faculty("F001")[0].teacher_name, "Sara")
+
     def test_room_conflict(self):
         self.timetable.add("CS101", "R101", "Mon", "10:00", "11:30")
         with self.assertRaisesRegex(ConflictError, "Room R101"):

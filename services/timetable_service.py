@@ -8,8 +8,11 @@ from utils import validators as v
 from utils.exceptions import CapacityError, ConflictError, NotFoundError, ValidationError
 
 _SELECT = """
-    SELECT t.id, t.course_code, t.room_id, t.day, t.start_time, t.end_time, c.faculty_id
-    FROM timetable t JOIN courses c ON c.code = t.course_code
+    SELECT t.id, t.course_code, t.room_id, t.day, t.start_time, t.end_time,
+           c.faculty_id, f.name AS teacher_name
+    FROM timetable t
+    JOIN courses c ON c.code = t.course_code
+    LEFT JOIN faculty f ON f.id = c.faculty_id
 """
 
 
@@ -45,7 +48,7 @@ class TimetableService:
         rows = self._db.execute(_SELECT).fetchall()
         entries = [
             ScheduledClass(r["id"], r["course_code"], r["room_id"], r["day"],
-                           r["start_time"], r["end_time"], r["faculty_id"])
+                           r["start_time"], r["end_time"], r["faculty_id"], r["teacher_name"])
             for r in rows
         ]
         return sorted(entries, key=lambda e: (DAYS.index(e.day), e.start, e.room_id))

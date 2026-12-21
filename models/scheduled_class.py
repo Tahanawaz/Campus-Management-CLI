@@ -14,6 +14,7 @@ class ScheduledClass:
     start: str
     end: str
     faculty_id: str | None
+    teacher_name: str | None = None  # for display; the ID is kept for conflict checks
 
     @property
     def slot(self):

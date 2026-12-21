@@ -13,7 +13,7 @@ from utils import validators as v
 ROOM_TYPES = ("classroom", "lab")
 ROOM_COLUMNS = [("id", "Room"), ("room_type", "Type"), ("capacity", "Seats")]
 TIMETABLE_COLUMNS = [("id", "No"), ("day", "Day"), ("time", "Time"), ("room_id", "Room"),
-                     ("course_code", "Course"), ("faculty_id", "Teacher")]
+                     ("course_code", "Course"), ("teacher_name", "Teacher")]
 
 
 def build(connection):
