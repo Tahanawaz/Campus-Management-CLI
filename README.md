@@ -149,3 +149,5 @@ contains, following the commit messages and the project proposal.
 | 10 | 2026-12-21 | `9499220` | System testing, fixes for changes that broke scheduled classes, documentation (README, requirements, design, presentation outline); tagged `v1.0` | Both |
 
 Run `git log --stat` for the full detail of each commit.
+
+A detailed day-by-day task list for each team member is in [docs/work-breakdown.md](docs/work-breakdown.md).
