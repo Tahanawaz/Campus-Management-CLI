@@ -10,8 +10,9 @@ class CourseService(RecordService):
     search_fields = ("code", "title")
     sort_keys = ("code", "title", "credit_hours", "capacity")
 
-    def __init__(self, repository, enrollments, faculty):
+    def __init__(self, repository, enrollments, faculty, timetable=None):
         super().__init__(repository)
+        self._timetable = timetable
         self._enrollments = enrollments
         self._faculty = faculty
 
@@ -21,11 +22,16 @@ class CourseService(RecordService):
             enrolled = len(self._enrollments.students_in(key))
             if int(capacity) < enrolled:
                 raise CapacityError(f"{enrolled} students are already enrolled.")
+        if self._timetable and (capacity is not None or changes.get("room_type") is not None):
+            wanted = {name: value for name, value in changes.items() if value is not None}
+            self._timetable.check_course_change(replace(self.get(key), **wanted))
         return super().update(key, **changes)
 
     def assign_faculty(self, course_code, faculty_id):
         """Assign or replace the teacher of a course."""
         faculty = self._faculty.get(faculty_id)
+        if self._timetable:
+            self._timetable.check_teacher_change(self.get(course_code).code, faculty.id)
         return self._set_faculty(course_code, faculty.id)
 
     def unassign_faculty(self, course_code):

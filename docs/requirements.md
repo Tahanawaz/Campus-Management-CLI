@@ -1,27 +1,48 @@
 # Requirements Specification
 
 ## 1. Scope
-CLI-only Core Python application. Storage: SQLite (`data/campus.db`). No GUI.
+CLI-only Core Python application. Storage: SQLite (`data/campus.db`). No GUI. Standard library only.
 
 ## 2. Data Rules
-- **Student ID:** `S` + 3 digits (e.g. `S001`). Fields: id, name, program, semester (1-8), email.
-- **Faculty ID:** `F` + 3 digits. Fields: id, name, department, email.
-- **Course code:** e.g. `CS101`. Fields: code, title, credit hours (1-4), capacity, room type (`classroom` | `lab`), faculty_id (optional).
-- **Room ID:** e.g. `R101`. Fields: id, type (`classroom` | `lab`), capacity.
-- IDs must be unique; duplicates are rejected.
+- **Student:** ID `S` + 3 digits (`S001`); name, email, program, semester (1-8).
+- **Faculty:** ID `F` + 3 digits (`F001`); name, email, department.
+- **Course:** code `CS101` (2-4 letters + 3 digits); title, credit hours (1-4), capacity (1-500),
+  room type (`classroom` | `lab`), teacher (optional, assigned later).
+- **Room:** ID `R101` (letter + 3 digits); type (`classroom` | `lab`), capacity (1-500).
+- **Booking:** room, day, start, end, booked by, purpose, expected attendees.
+- IDs are unique; duplicates are rejected. Deleting a student, course or room also deletes the
+  records that depend on it (enrollments, attendance, marks, classes, bookings).
+  Deleting a teacher leaves their courses without a teacher.
 
 ## 3. Time Slots
-- Format: `day` (Mon-Sun) + `start` + `end` in 24h `HH:MM`, e.g. `Mon 10:00-11:30`.
-- Two slots conflict if same day and `start1 < end2 and start2 < end1`.
-- Back-to-back slots (end == start) do not conflict.
+- `day` (Mon-Sun) + `start` + `end` in 24-hour `HH:MM`, for example `Mon 10:00-11:30`.
+- Two slots conflict if they are on the same day and `start1 < end2 and start2 < end1`.
+- Back-to-back slots (end equals start) do not conflict. End must be after start.
 
 ## 4. Module Rules
-**Enrollment:** a student cannot enroll twice in the same course; enrollment fails when course capacity is full.
-**Timetable:** a teacher or a room cannot be assigned two overlapping slots.
-**Room allocation:** choose the smallest available room with capacity >= class size; lab courses need a lab.
-**Booking:** a room can be booked only for a free slot; overlapping bookings are rejected; bookings can be cancelled.
-**Attendance:** percentage = present / total classes x 100. Below 75% is flagged as short attendance.
-**Grades:** total marks out of 100.
+**Enrollment:** a student cannot enroll twice in a course; a full course rejects new students;
+capacity cannot be lowered below the number already enrolled.
+
+**Faculty assignment:** a course has at most one teacher; assigning another replaces the first.
+Rejected if the new teacher already teaches at a time the course is scheduled.
+
+**Timetable:** a teacher or a room cannot have two overlapping classes. The course needs a teacher.
+The room type must match the course and the room capacity must be at least the course capacity.
+Changing a room, a course's capacity or room type, or a teacher is rejected if it would break a
+class that is already scheduled.
+
+**Room allocation:** choose the smallest free room of the right type with capacity >= course
+capacity (ties by room ID). A free room has no class and no booking at that time.
+A clear error is shown when none is available.
+
+**Booking:** a room can be booked only when free of classes and other bookings; attendees must not
+exceed room capacity; bookings can be cancelled. Booked rooms are not offered by allocation.
+
+**Attendance:** per class date, everyone enrolled is present unless listed as absent;
+re-marking a date updates it; dates cannot be in the future.
+Percentage = present / classes recorded for that student x 100. Below 75% is flagged SHORT.
+
+**Grades:** marks 0-100 for enrolled students; updating replaces the old marks.
 
 | Marks | Grade |
 |---|---|
@@ -31,9 +52,18 @@ CLI-only Core Python application. Storage: SQLite (`data/campus.db`). No GUI.
 | 50-64 | D |
 | below 50 | F |
 
-**Reports:** printed to console, with optional export to text/CSV; support sorting (name, ID, marks).
+**Reports:** printed to the console and optionally saved as CSV or text in `reports/`.
+| Report | Sort options |
+|---|---|
+| Student (courses, attendance, marks, grades) | course, marks, attendance |
+| Attendance (one course) | id, name, percentage |
+| Result (one course; ranks, average, highest, lowest) | rank, id, name |
+| Enrollment (all courses; seats taken and left) | code, enrolled, seats_left |
+| Resource (all rooms; classes, bookings, busy hours) | room, hours, capacity |
 
 ## 5. Non-functional
-- Input validation on every prompt; invalid input never crashes the program.
-- Custom exceptions: `ValidationError`, `DuplicateRecordError`, `ConflictError`, `CapacityError`, `NotFoundError`.
-- Modular code, OOP (inheritance, encapsulation), unit tests with `unittest`.
+- Input validation on every prompt; invalid input is explained and asked again, never a crash.
+- Unexpected errors are caught at the main menu and the user returns to it.
+- Custom exceptions: `ValidationError`, `DuplicateRecordError`, `NotFoundError`, `ConflictError`,
+  `CapacityError` (all subclasses of `CampusError`).
+- Modular code with OOP (inheritance, encapsulation) and tests written with `unittest`.

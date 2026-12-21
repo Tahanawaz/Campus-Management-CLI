@@ -58,6 +58,29 @@ class TimetableService:
         key = self._rooms.get(room_id).id
         return [e for e in self.list_all() if e.room_id == key]
 
+    def check_room_change(self, room):
+        """Raise if the changed room would no longer suit the classes already scheduled in it."""
+        for entry in self.for_room(room.id):
+            self._check_fit(self._courses.get(entry.course_code), room)
+
+    def check_course_change(self, course):
+        """Raise if the changed course would no longer fit the rooms it is scheduled in."""
+        for entry in self.list_all():
+            if entry.course_code == course.code:
+                self._check_fit(course, self._rooms.get(entry.room_id))
+
+    def check_teacher_change(self, course_code, faculty_id):
+        """Raise if the new teacher already teaches at a time this course is scheduled."""
+        entries = self.list_all()
+        for mine in (e for e in entries if e.course_code == course_code):
+            for other in (e for e in entries
+                          if e.course_code != course_code and e.faculty_id == faculty_id):
+                if mine.slot.overlaps(other.slot):
+                    raise ConflictError(
+                        f"Teacher {faculty_id} already teaches {other.course_code} "
+                        f"at {other.day} {other.time}."
+                    )
+
     def free_rooms(self, slot, room_type=None, min_capacity=1):
         """Rooms with no class overlapping `slot`, smallest first."""
         busy = {item.room_id for item in occupancy(self._db) if item.slot.overlaps(slot)}

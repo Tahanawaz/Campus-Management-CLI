@@ -2,7 +2,6 @@
 
 from cli.helpers import ask, ask_slot, check_room_id, print_table, run_menu
 from cli.record_menu import RecordMenu
-from models.room import Room
 from models.time_slot import TimeSlot
 from services.allocation_service import AllocationService
 from services.room_service import RoomService
@@ -22,7 +21,7 @@ def build(connection):
     allocation = AllocationService(connection, timetable)
     rooms = RecordMenu(
         title="Room",
-        service=RoomService(room_repository(connection)),
+        service=RoomService(room_repository(connection), timetable),
         id_label="Room ID (e.g. R101)",
         id_check=check_room_id,
         fields=[

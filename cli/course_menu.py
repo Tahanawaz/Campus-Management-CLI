@@ -5,6 +5,7 @@ from cli.record_menu import RecordMenu
 from models.course import ROOM_TYPES
 from services.course_service import CourseService
 from services.enrollment_service import EnrollmentService
+from services.timetable_service import TimetableService
 from storage.repository import course_repository, faculty_repository
 from utils import validators as v
 
@@ -22,7 +23,8 @@ def build(connection):
     """Return the function that runs the Course & Enrollment menu."""
     enrollments = EnrollmentService(connection)
     course_service = CourseService(
-        course_repository(connection), enrollments, faculty_repository(connection)
+        course_repository(connection), enrollments, faculty_repository(connection),
+        TimetableService(connection),
     )
     courses = RecordMenu(
         title="Course",
