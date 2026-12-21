@@ -56,10 +56,21 @@ A sensible first run, because each step needs the one before it:
 6. **Attendance & Grades**: mark attendance for a class date and enter marks.
 7. **Reports**: view or save any report.
 
-Example of a conflict being caught:
+Example of a conflict being caught (Timetable & Room Allocation > Add class to timetable):
 ```
-Select an option: ... Added entry 1: CS101 in R101, Mon 10:00-11:30.
-Select an option: ... Error: Room R101 is already used by CS101 at Mon 10:00-11:30.
+Course code (e.g. CS101): CS101
+Room ID (e.g. R101): R101
+Day (Mon/Tue/Wed/Thu/Fri/Sat/Sun): mon
+Start time (HH:MM): 10:00
+End time (HH:MM): 11:30
+Added entry 1: CS101 in R101, Mon 10:00-11:30.
+
+Course code (e.g. CS101): CS102
+Room ID (e.g. R101): R101
+Day (Mon/Tue/Wed/Thu/Fri/Sat/Sun): mon
+Start time (HH:MM): 11:00
+End time (HH:MM): 12:00
+Error: Room R101 is already used by CS101 at Mon 10:00-11:30.
 ```
 
 ## Rules
@@ -108,21 +119,33 @@ plus end-to-end tests that drive the real menus with scripted keyboard input.
 ## Team and Contributions
 - **Taha Nawaz (015):** project structure, CLI menu, student management, course and enrollment,
   timetable conflict detection, integration and system testing.
-- **Zohaib Khan (040):** assigned faculty management, attendance and grades, room allocation,
-  booking, reports and module testing. He was unable to write code because of an injury, so
-  these modules were built by Taha Nawaz.
-- Both: requirements, OOP design, documentation and presentation.
+- **Zohaib Khan (040):** faculty management (including course assignments), attendance and grades,
+  automatic room allocation, resource booking, reports, validation and module testing.
+- Both: requirements, OOP design, debugging, documentation and presentation.
 
-## Development Progress
-| Day | Step | Status |
-|---|---|---|
-| 1 | Setup & requirements | Done |
-| 2 | Core models & storage | Done |
-| 3 | Student & Faculty management | Done |
-| 4 | Course & enrollment | Done |
-| 5 | Timetable conflict detection | Done |
-| 6 | Automatic room allocation | Done |
-| 7 | Resource booking | Done |
-| 8 | Attendance & grades | Done |
-| 9 | Reports & final menu | Done |
-| 10 | Testing, docs, release | Done |
+**About the Git history:** Taha and Zohaib are roommates and worked on the same laptop, so every
+commit was made from one Git account (`Tahanawaz`) and GitHub shows a single author. To keep the
+work traceable, each commit message names the team member whose module it contains
+(for example "...by Zohaib khan").
+
+## Development Log
+Built in ten planned steps, one feature at a time. All commits were made from one Git account
+(`Tahanawaz`) because the team shares one laptop. The last column shows whose module each commit
+contains, following the commit messages and the project proposal.
+
+| Step | Date | Commit | What was built | Module of |
+|---|---|---|---|---|
+| 1 | 2026-12-06 | `538b5d7` | Project start: folder structure, README, requirements, CLI menu skeleton | Taha |
+| 2 | 2026-12-10 | `85a7a1a` | Validators, models (Person, Student, Faculty, Course, Room, TimeSlot), SQLite storage layer, tests | Both |
+| 3 | 2026-12-12 | `788b82a` | Student management: service with search and sort, menu | Taha |
+| 3-4 | 2026-12-12 | `48755ef` | Faculty management (service, menu, tests); course and enrollment management with duplicate and capacity checks | Zohaib (faculty), Taha (courses, enrollment) |
+| 4 | 2026-12-14 | `3af01b9` | Assign faculty to courses; list a teacher's courses | Zohaib |
+| 5 | 2026-12-15 | `999fd19` | Timetable and rooms, teacher and room conflict detection | Taha |
+| 6 | 2026-12-18 | `6705988` | Automatic room allocation (smallest free room that fits) | Zohaib |
+| 7 | 2026-12-18 | `59c1a4a` | Resource booking with conflict detection against classes and other bookings | Zohaib |
+| 8 | 2026-12-20 | `8b5420e` | Attendance and grades: grading rules, attendance %, marks, menu | Zohaib |
+| 9 | 2026-12-20 | `dfef436` | Reports (student, attendance, result, enrollment, resource), sorting, CSV/text export | Zohaib |
+| 9 | 2026-12-20 | `be0262d` | Final menu integration, input-handling fix, safety net, end-to-end tests | Taha |
+| 10 | 2026-12-21 | `9499220` | System testing, fixes for changes that broke scheduled classes, documentation (README, requirements, design, presentation outline); tagged `v1.0` | Both |
+
+Run `git log --stat` for the full detail of each commit.
