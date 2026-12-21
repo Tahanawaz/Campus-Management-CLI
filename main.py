@@ -1,5 +1,6 @@
 """Smart Campus Resource & Academic Management System - CLI entry point."""
 
+from cli import style
 from cli import (attendance_menu, booking_menu, course_menu, faculty_menu, report_menu,
                  student_menu, timetable_menu)
 from storage.database import connect
@@ -19,12 +20,13 @@ def build_menu(connection):
 
 
 def print_menu(menu):
-    print("\n" + "=" * 44)
-    print("  SMART CAMPUS MANAGEMENT SYSTEM")
-    print("=" * 44)
+    border = "+" + "-" * 42 + "+"
+    print("\n" + style.heading(border))
+    print(style.heading("|" + "SMART CAMPUS MANAGEMENT SYSTEM".center(42) + "|"))
+    print(style.heading(border))
     for key, (label, _) in menu.items():
-        print(f"  {key}. {label}")
-    print("  0. Exit")
+        print(f"  [{key}] {label}")
+    print("  [0] Exit")
 
 
 def run_option(action):
@@ -32,12 +34,14 @@ def run_option(action):
     try:
         action()
     except CampusError as err:
-        print(f"Error: {err}")
+        print(style.error(f"Error: {err}"))
     except Exception as err:  # last line of defence: never crash on a menu action
-        print(f"Unexpected error ({type(err).__name__}): {err}. Returning to the main menu.")
+        print(style.error(
+            f"Unexpected error ({type(err).__name__}): {err}. Returning to the main menu."))
 
 
 def main():
+    style.enable_windows_colours()
     connection = connect()
     menu = build_menu(connection)
     try:
@@ -47,14 +51,14 @@ def main():
             if choice == "0":
                 break
             if choice not in menu:
-                print("Invalid choice, please try again.")
+                print(style.warn("Invalid choice, please try again."))
                 continue
             run_option(menu[choice][1])
     except (EOFError, KeyboardInterrupt):
         print()
     finally:
         connection.close()
-    print("Goodbye!")
+    print(style.ok("Goodbye!"))
 
 
 if __name__ == "__main__":

@@ -1,5 +1,6 @@
 """Timetable & Rooms menu."""
 
+from cli import style
 from cli.helpers import ask, ask_slot, check_room_id, print_table, run_menu
 from cli.record_menu import RecordMenu
 from models.time_slot import TimeSlot
@@ -39,14 +40,14 @@ def build(connection):
         room_id = ask("Room ID (e.g. R101)", check_room_id)
         day, start, end = ask_slot()
         entry = timetable.add(code, room_id, day, start, end)
-        print(f"Added entry {entry.id}: {entry.course_code} in {entry.room_id}, {entry.day} {entry.time}.")
+        print(style.ok(f"Added entry {entry.id}: {entry.course_code} in {entry.room_id}, {entry.day} {entry.time}."))
 
     def auto_allocate():
         code = ask("Course code (e.g. CS101)",
                    lambda s: v.require_match(s, r"[A-Z]{2,4}\d{3}", "Course code", "CS101"))
         entry = allocation.allocate(code, *ask_slot())
-        print(f"Allocated room {entry.room_id} to {entry.course_code} "
-              f"({entry.day} {entry.time}), entry {entry.id}.")
+        print(style.ok(f"Allocated room {entry.room_id} to {entry.course_code} "
+              f"({entry.day} {entry.time}), entry {entry.id}."))
 
     def available_rooms():
         day, start, end = ask_slot()
@@ -54,7 +55,7 @@ def build(connection):
 
     def remove_class():
         timetable.remove(ask("Entry number"))
-        print("Removed.")
+        print(style.ok("Removed."))
 
     def by_faculty():
         key = ask("Faculty ID (e.g. F001)",

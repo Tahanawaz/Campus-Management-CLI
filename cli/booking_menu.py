@@ -1,5 +1,6 @@
 """Resource Booking menu."""
 
+from cli import style
 from cli.helpers import ask, ask_slot, check_room_id, print_table, run_menu
 from models.time_slot import TimeSlot
 from services.booking_service import BookingService
@@ -23,11 +24,11 @@ def build(connection):
         purpose = ask("Purpose", lambda s: v.require_text(s, "Purpose"))
         attendees = ask("Expected attendees", lambda s: v.require_int(s, "Attendees", 1, 500))
         item = bookings.book(room_id, day, start, end, booked_by, purpose, attendees)
-        print(f"Booked {item.room_id} on {item.day} {item.time}, booking {item.id}.")
+        print(style.ok(f"Booked {item.room_id} on {item.day} {item.time}, booking {item.id}."))
 
     def cancel():
         bookings.cancel(ask("Booking number"))
-        print("Booking cancelled.")
+        print(style.ok("Booking cancelled."))
 
     def available():
         day, start, end = ask_slot()

@@ -2,6 +2,7 @@
 
 from datetime import date
 
+from cli import style
 from cli.helpers import ask, ask_course_code, ask_student_id, print_table, run_menu
 from services.attendance_service import AttendanceService
 from services.enrollment_service import EnrollmentService
@@ -25,10 +26,10 @@ def build(connection):
         class_date = ask(f"Class date (YYYY-MM-DD) [{date.today()}]",
                          lambda s: v.require_date(s or date.today().isoformat(), "Class date"))
         students = enrollments.students_in(code)
-        print("Enrolled: " + ", ".join(f"{s.id} {s.name}" for s in students))
+        print(style.dim("Enrolled: " + ", ".join(f"{s.id} {s.name}" for s in students)))
         absent = ask("Absent student IDs, comma separated (Enter if nobody)")
         present, away = attendance.mark_class(code, class_date, absent.split(","))
-        print(f"Saved {code} on {class_date}: {present} present, {away} absent.")
+        print(style.ok(f"Saved {code} on {class_date}: {present} present, {away} absent."))
 
     def student_attendance():
         row = attendance.summary(ask_student_id(), ask_course_code())
@@ -44,7 +45,7 @@ def build(connection):
         student_id, code = ask_student_id(), ask_course_code()
         marks = ask("Marks (0-100)", lambda s: v.require_number(s, "Marks", 0, 100))
         result = grades.set_marks(student_id, code, marks)
-        print(f"Saved: {result.student_id} {result.course_code} = {result.marks:g} ({result.grade}).")
+        print(style.ok(f"Saved: {result.student_id} {result.course_code} = {result.marks:g} ({result.grade})."))
 
     return lambda: run_menu("Attendance & Grades", [
         ("Mark attendance for a class", mark_attendance),

@@ -1,5 +1,6 @@
 """Course & Enrollment menu."""
 
+from cli import style
 from cli.helpers import ask, ask_course_code, ask_student_id, print_table, run_menu
 from cli.record_menu import RecordMenu
 from models.course import ROOM_TYPES
@@ -46,12 +47,12 @@ def build(connection):
     def enroll():
         student_id, code = ask_student_id(), ask_course_code()
         enrollments.enroll(student_id, code)
-        print(f"Enrolled {student_id} in {code}.")
+        print(style.ok(f"Enrolled {student_id} in {code}."))
 
     def drop():
         student_id, code = ask_student_id(), ask_course_code()
         enrollments.drop(student_id, code)
-        print(f"Dropped {student_id} from {code}.")
+        print(style.ok(f"Dropped {student_id} from {code}."))
 
     def students_in_course():
         print_table(enrollments.students_in(ask_course_code()), STUDENT_COLUMNS)
@@ -62,12 +63,12 @@ def build(connection):
     def assign():
         code, faculty_id = ask_course_code(), _ask_faculty()
         course_service.assign_faculty(code, faculty_id)
-        print(f"Assigned {faculty_id} to {code}.")
+        print(style.ok(f"Assigned {faculty_id} to {code}."))
 
     def unassign():
         code = ask_course_code()
         course_service.unassign_faculty(code)
-        print(f"Removed faculty from {code}.")
+        print(style.ok(f"Removed faculty from {code}."))
 
     def courses_of_faculty():
         print_table(course_service.courses_of_faculty(_ask_faculty()), COURSE_COLUMNS)

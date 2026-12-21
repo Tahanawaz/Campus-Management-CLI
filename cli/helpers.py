@@ -1,5 +1,6 @@
 """Console input/output helpers shared by all menus."""
 
+from cli import style
 from models.time_slot import DAYS, parse_time
 from utils import validators as v
 from utils.exceptions import CampusError
@@ -15,7 +16,7 @@ def ask(label, check=None, blank_ok=False):
         try:
             return check(raw) if check else raw
         except CampusError as err:
-            print(f"  ! {err}")
+            print(style.warn(f"  ! {err}"))
 
 
 def confirm(question):
@@ -25,31 +26,34 @@ def confirm(question):
 def print_table(items, columns):
     """Print dataclass items. `columns` is a list of (attribute, header)."""
     if not items:
-        print("  No records found.")
+        print(style.dim("  No records found."))
         return
+    header, divider, *rows = format_table(items, columns)
     print()
-    for line in format_table(items, columns):
-        print(line)
-    print(f"\n{len(items)} record(s).")
+    print("  " + style.heading(header))
+    print("  " + style.dim(divider))
+    for row in rows:
+        print("  " + style.highlight_status(row))
+    print(style.dim(f"\n  {len(items)} record(s)."))
 
 
 def run_menu(title, actions):
     """Show numbered `actions` ([(label, function)]) until the user picks Back."""
     while True:
-        print(f"\n--- {title} ---")
+        print("\n" + style.heading(f"== {title} =="))
         for number, (label, _) in enumerate(actions, 1):
-            print(f"  {number}. {label}")
-        print("  0. Back")
+            print(f"  [{number}] {label}")
+        print("  [0] Back")
         choice = input("Select an option: ").strip()
         if choice == "0":
             return
         if not choice.isdecimal() or not 1 <= int(choice) <= len(actions):
-            print("Invalid choice, please try again.")
+            print(style.warn("Invalid choice, please try again."))
             continue
         try:
             actions[int(choice) - 1][1]()
         except CampusError as err:
-            print(f"Error: {err}")
+            print(style.error(f"Error: {err}"))
 
 
 def ask_student_id():

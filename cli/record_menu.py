@@ -1,5 +1,6 @@
 """Add / update / remove / search / list menu for any RecordService."""
 
+from cli import style
 from cli.helpers import ask, confirm, print_table, run_menu
 
 
@@ -32,26 +33,26 @@ class RecordMenu:
         for attr, label, check in self.fields:
             data[attr] = ask(label, check)
         item = self.service.add(**data)
-        print(f"Added {getattr(item, self.key_field)}.")
+        print(style.ok(f"Added {getattr(item, self.key_field)}."))
 
     def update(self):
         key = ask(self.id_label, self.id_check)
         current = self.service.get(key)
-        print("Press Enter to keep the current value.")
+        print(style.dim("Press Enter to keep the current value."))
         changes = {}
         for attr, label, check in self.fields:
             changes[attr] = ask(f"{label} [{getattr(current, attr)}]", check, blank_ok=True)
         self.service.update(key, **changes)
-        print(f"Updated {getattr(current, self.key_field)}.")
+        print(style.ok(f"Updated {getattr(current, self.key_field)}."))
 
     def remove(self):
         key = ask(self.id_label, self.id_check)
         item = self.service.get(key)
         if confirm(f"Remove {getattr(item, self.key_field)} ({getattr(item, self.name_field)})?"):
             self.service.remove(key)
-            print("Removed.")
+            print(style.ok("Removed."))
         else:
-            print("Cancelled.")
+            print(style.dim("Cancelled."))
 
     def search(self):
         query = ask("Search text (ID, name, etc.)")

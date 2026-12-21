@@ -52,9 +52,9 @@ class SystemTests(unittest.TestCase):
 
     def test_every_main_menu_option_opens(self):
         out = run_app([item for number in "1234567" for item in (number, "0")] + ["0"])
-        for title in ("--- Student ---", "--- Faculty ---", "--- Course & Enrollment ---",
-                      "--- Attendance & Grades ---", "--- Timetable & Rooms ---",
-                      "--- Resource Booking ---", "--- Reports ---"):
+        for title in ("== Student ==", "== Faculty ==", "== Course & Enrollment ==",
+                      "== Attendance & Grades ==", "== Timetable & Rooms ==",
+                      "== Resource Booking ==", "== Reports =="):
             self.assertIn(title, out)
 
     def test_bad_input_never_crashes(self):

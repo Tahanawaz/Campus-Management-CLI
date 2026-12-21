@@ -1,5 +1,6 @@
 """Reports menu: print a report, then optionally save it to a file."""
 
+from cli import style
 from cli.helpers import ask_course_code, ask_student_id, print_table, run_menu
 from services import report_service as rs
 from services.report_service import ReportService
@@ -11,15 +12,16 @@ def _ask_sort(options):
 
 
 def _show(report):
-    print(f"\n{report.title}")
+    print("\n" + style.heading(report.title))
+    print(style.dim("=" * len(report.title)))
     print_table(report.rows, report.columns)
     for line in report.footer:
-        print(f"  {line}")
+        print(style.dim(f"  {line}"))
     if not report.rows:
         return
     choice = input(f"Save to file? ({'/'.join(FORMATS)}, Enter to skip): ").strip().lower()
     if choice:
-        print(f"Saved: {export_report(report, choice)}")
+        print(style.ok(f"Saved: {export_report(report, choice)}"))
 
 
 def build(connection):
